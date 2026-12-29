@@ -1,9 +1,9 @@
 mod panel;
+mod theme;
 
-use hudhook::ImguiRenderLoop;
-use hudhook::imgui::{Key, Ui};
+use hudhook::imgui::{Context, Key, Ui};
+use hudhook::{ImguiRenderLoop, RenderContext};
 
-use crate::calendar::TimeOfDay;
 use crate::game;
 use crate::guide::{self, Day};
 
@@ -12,11 +12,13 @@ const REFRESH_SECONDS: f64 = 3.0;
 #[derive(Default)]
 pub struct Overlay {
     visible: bool,
+    expanded: bool,
     next_refresh: f64,
 
     guide: Vec<Day>,
     day_index: Option<usize>,
-    heading: String,
+    section_index: Option<usize>,
+    title: String,
 }
 
 impl Overlay {
@@ -31,24 +33,47 @@ impl Overlay {
         self.next_refresh = now + REFRESH_SECONDS;
 
         let Some(sample) = game::read_calendar() else {
-            self.heading = "Calendar unavailable".into();
             self.day_index = None;
+            self.section_index = None;
+            self.title = "Calendar unavailable".into();
             return;
         };
 
         let date = sample.date;
-        let time = sample.time_of_day.map_or("Unknown time", TimeOfDay::label);
-
-        self.heading = format!("{:02}/{:02}  {time}", date.month, date.day);
         self.day_index = self.guide.iter().position(|day| day.date == date);
 
+        let (section, label) = match (self.day(), sample.time_of_day) {
+            (Some(day), Some(time)) => day.section_for(time),
+            (None, Some(time)) => (None, time.label()),
+            (_, None) => (None, "Unknown time"),
+        };
+
+        self.section_index = section;
+        self.title = format!("{:02}/{:02}   {label}", date.month, date.day);
+
         if self.day_index.is_none() {
-            self.heading.push_str(" - No guide entry");
+            self.title.push_str(" - No guide entry");
         }
+    }
+
+    fn day(&self) -> Option<&Day> {
+        self.day_index.map(|index| &self.guide[index])
+    }
+
+    fn can_toggle_mode(&self) -> bool {
+        self.section_index.is_some() && self.day().is_some_and(|day| day.sections.len() > 1)
+    }
+
+    fn compact_section(&self) -> Option<usize> {
+        self.section_index.filter(|_| !self.expanded)
     }
 }
 
 impl ImguiRenderLoop for Overlay {
+    fn initialize(&mut self, ctx: &mut Context, _: &mut dyn RenderContext) {
+        theme::apply(ctx);
+    }
+
     fn render(&mut self, ui: &mut Ui) {
         if ui.is_key_pressed_no_repeat(Key::F1) {
             self.visible = !self.visible;
@@ -59,16 +84,19 @@ impl ImguiRenderLoop for Overlay {
             return;
         }
 
-        let previous_day = self.day_index;
+        let previous_content = (self.day_index, self.compact_section());
         let now = ui.time();
 
         if now >= self.next_refresh {
             self.refresh_calendar(now);
         }
 
-        let day = self.day_index.map(|index| &self.guide[index]);
-        let day_changed = previous_day != self.day_index;
+        if ui.is_key_pressed_no_repeat(Key::F2) && self.can_toggle_mode() {
+            self.expanded = !self.expanded;
+        }
 
-        panel::draw(ui, &self.heading, day, day_changed);
+        let reset_scroll = previous_content != (self.day_index, self.compact_section());
+
+        panel::draw(ui, self, reset_scroll);
     }
 }

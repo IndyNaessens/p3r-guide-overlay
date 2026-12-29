@@ -1,6 +1,8 @@
 /research/
 /target/
 /data/ave.md
+/data/Lato-Regular.ttf
+/data/Lato-Bold.ttf
 /data/guide.json
 *.asi
 *.dll

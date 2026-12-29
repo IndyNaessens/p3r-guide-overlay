@@ -63,8 +63,8 @@ pub enum TimeOfDay {
     Noon,
     Pm,
     AfterSchool,
-    Night,
-    Shadow,
+    Evening,
+    DarkHour,
     Midnight,
 }
 
@@ -78,8 +78,8 @@ impl TimeOfDay {
             4 => Some(Self::Noon),
             5 => Some(Self::Pm),
             6 => Some(Self::AfterSchool),
-            7 => Some(Self::Night),
-            8 => Some(Self::Shadow),
+            7 => Some(Self::Evening),
+            8 => Some(Self::DarkHour),
             9 => Some(Self::Midnight),
             _ => None,
         }
@@ -93,8 +93,8 @@ impl TimeOfDay {
             Self::Noon => "Noon",
             Self::Pm => "PM",
             Self::AfterSchool => "After School",
-            Self::Night => "Evening",
-            Self::Shadow => "Dark Hour",
+            Self::Evening => "Evening",
+            Self::DarkHour => "Dark Hour",
             Self::Midnight => "Midnight",
         }
     }
