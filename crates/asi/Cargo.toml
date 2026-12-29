@@ -7,5 +7,8 @@ publish.workspace = true
 [lib]
 crate-type = ["cdylib"]
 
+[target.'cfg(windows)'.dependencies]
+hudhook = { version = "0.9.3", default-features = false, features = ["dx12"] }
+
 [lints]
 workspace = true
