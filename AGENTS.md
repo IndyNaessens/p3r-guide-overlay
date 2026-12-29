@@ -43,6 +43,9 @@ simplified or why the remaining complexity is necessary.
 
 ## Rust and game boundaries
 
+- Check the [Persona 3 Reload wiki](https://megamitensei.fandom.com/wiki/Persona_3_Reload)
+  when unsure about gameplay. Verify guide headings against the walkthrough
+  and raw calendar values against the in-game HUD.
 - Use stable Rust 2024, workspace lints and the standard library where practical.
   Use `Result` or `Option` with `?`. Avoid `unwrap()` and `expect()` in the plugin.
 - Keep unsafe operations narrow. Justify every unsafe block, attribute and
