@@ -16,9 +16,7 @@ static INIT: Once = Once::new();
 #[unsafe(export_name = "InitializeASI")]
 pub extern "C" fn initialize_asi() {
     // Contain unwinding Rust panics at the plugin boundary.
-    let _ = panic::catch_unwind(|| {
-        INIT.call_once(initialize);
-    });
+    let _ = panic::catch_unwind(|| INIT.call_once(initialize));
 }
 
 fn initialize() {
