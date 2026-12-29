@@ -1,5 +1,6 @@
 #![cfg(windows)]
 
+pub mod calendar;
 mod log;
 mod overlay;
 mod renderer;
