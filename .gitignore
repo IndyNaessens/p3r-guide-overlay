@@ -1,0 +1,10 @@
+/research/
+/target/
+/data/ave.md
+/data/guide.json
+*.asi
+*.dll
+*.log
+*.dmp
+P3RGuide.state.json
+imgui.ini
