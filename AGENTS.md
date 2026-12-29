@@ -33,8 +33,9 @@ Repeat after revisions. Fix issues and rerun affected checks before handing it o
 3. What current problem does each abstraction, dependency, check or fallback
    solve? Remove speculative ones. Prefer a simple unavailable state for
    recoverable failures. Preserve checks that protect memory and game stability.
-4. Can work move out of the frame loop? Avoid blocking, parsing, file I/O,
-   logging and game memory reads in the render callback.
+4. Can the overlay reuse work between frames? Read the calendar directly
+   when a refresh is due. Measure frame times before adding concurrency.
+   Keep blocking waits, parsing, file I/O and logging out of rendering.
 
 Tell the user what changed, why, what passed and what remains unverified.
 End each review request with **Simplicity check:** followed by what you
