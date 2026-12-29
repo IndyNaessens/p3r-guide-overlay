@@ -2,6 +2,7 @@
 
 pub mod calendar;
 pub mod game;
+mod guide;
 mod log;
 mod memory;
 mod overlay;

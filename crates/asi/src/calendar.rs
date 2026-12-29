@@ -93,8 +93,8 @@ impl TimeOfDay {
             Self::Noon => "Noon",
             Self::Pm => "PM",
             Self::AfterSchool => "After School",
-            Self::Night => "Night",
-            Self::Shadow => "Shadow",
+            Self::Night => "Evening",
+            Self::Shadow => "Dark Hour",
             Self::Midnight => "Midnight",
         }
     }
