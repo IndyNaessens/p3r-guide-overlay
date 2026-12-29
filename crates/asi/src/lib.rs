@@ -1,7 +1,9 @@
 #![cfg(windows)]
 
 pub mod calendar;
+pub mod game;
 mod log;
+mod memory;
 mod overlay;
 mod renderer;
 

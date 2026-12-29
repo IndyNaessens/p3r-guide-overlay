@@ -1,3 +1,19 @@
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct CalendarSample {
+    pub date: GameDate,
+    pub time_of_day: Option<TimeOfDay>,
+}
+
+impl CalendarSample {
+    /// An unknown time still lets us show the whole day's guide.
+    pub fn from_raw(days_since_april_1: u32, time: u8) -> Option<Self> {
+        Some(Self {
+            date: GameDate::from_days_since_april_1(days_since_april_1)?,
+            time_of_day: TimeOfDay::from_raw(time),
+        })
+    }
+}
+
 /// A date in the base game's April 2009 to March 2010 school year.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct GameDate {
