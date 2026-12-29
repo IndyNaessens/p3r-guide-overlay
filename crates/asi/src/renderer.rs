@@ -14,7 +14,7 @@ pub fn start() {
         .spawn(install_dx12_hooks);
 
     if let Err(error) = worker {
-        log::write(format!("Could not start overlay thread: {error}"));
+        log::write(format_args!("Could not start overlay thread: {error}"));
     }
 }
 
@@ -29,7 +29,7 @@ fn install_dx12_hooks() {
 
     match result {
         Ok(Ok(())) => log::write("DX12 hooks installed"),
-        Ok(Err(error)) => log::write(format!("DX12 hook installation failed: {error:?}")),
+        Ok(Err(error)) => log::write(format_args!("DX12 hook installation failed: {error:?}")),
         Err(_) => log::write("DX12 hook installation panicked"),
     }
 }
