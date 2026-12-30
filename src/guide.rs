@@ -3,7 +3,7 @@ use crate::calendar::{GameDate, TimeOfDay};
 pub struct Day {
     pub date: GameDate,
     pub sections: Vec<Section>,
-    pub has_requests: bool,
+    pub has_elizabeth_requests: bool,
 }
 
 pub struct Section {
@@ -18,7 +18,7 @@ pub struct Instruction {
 }
 
 impl Day {
-    pub fn section_for(&self, time: TimeOfDay) -> (Option<usize>, &'static str) {
+    pub fn section_index_and_time_label(&self, time: TimeOfDay) -> (Option<usize>, &'static str) {
         // The walkthrough files Tartarus visits under Evening.
         let heading = match time {
             TimeOfDay::DarkHour => TimeOfDay::Evening.label(),
@@ -26,21 +26,21 @@ impl Day {
             _ => time.label(),
         };
 
-        let index = self
+        let section_index = self
             .sections
             .iter()
             .position(|section| section.title == heading);
 
-        let label = match (time, index) {
+        let time_label = match (time, section_index) {
             (TimeOfDay::Pm, Some(_)) => heading,
             _ => time.label(),
         };
 
-        (index, label)
+        (section_index, time_label)
     }
 }
 
-pub fn load() -> Vec<Day> {
+pub fn parse_embedded_walkthrough() -> Vec<Day> {
     let guide = include_str!("../data/ave.md");
 
     guide.split("\n#### ").filter_map(parse_day).collect()
@@ -60,14 +60,14 @@ fn parse_day(block: &'static str) -> Option<Day> {
     };
 
     let sections: Vec<_> = sections.filter_map(parse_section).collect();
-    let has_requests = sections
+    let has_elizabeth_requests = sections
         .iter()
         .any(|section| section.title == "Elizabeth Requests");
 
     Some(Day {
         date,
         sections,
-        has_requests,
+        has_elizabeth_requests,
     })
 }
 

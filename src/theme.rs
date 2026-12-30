@@ -1,13 +1,13 @@
 use hudhook::imgui::{Context, FontSource, StyleColor, Ui};
 
-pub(super) const ACCENT: [f32; 4] = [0.26, 0.94, 1.0, 1.0];
-pub(super) const MUTED: [f32; 4] = [0.72, 0.84, 0.97, 1.0];
-pub(super) const PADDING: f32 = 14.0;
-pub(super) const GAP: f32 = 10.0;
+pub const ACCENT: [f32; 4] = [0.26, 0.94, 1.0, 1.0];
+pub const MUTED: [f32; 4] = [0.72, 0.84, 0.97, 1.0];
+pub const PADDING: f32 = 14.0;
+pub const GAP: f32 = 10.0;
 
-pub(super) fn apply(ctx: &mut Context) {
-    let regular = include_bytes!("../../data/Lato-Regular.ttf");
-    let bold = include_bytes!("../../data/Lato-Bold.ttf");
+pub fn configure_fonts_and_style(ctx: &mut Context) {
+    let regular = include_bytes!("../data/Lato-Regular.ttf");
+    let bold = include_bytes!("../data/Lato-Bold.ttf");
     for data in [regular.as_slice(), bold.as_slice()] {
         ctx.fonts().add_font(&[FontSource::TtfData {
             data,
@@ -27,7 +27,7 @@ pub(super) fn apply(ctx: &mut Context) {
     style[StyleColor::ScrollbarGrab] = ACCENT;
 }
 
-pub(super) fn bold_text(ui: &Ui, text: &str) {
+pub fn draw_bold_text(ui: &Ui, text: &str) {
     // Font IDs belong to the current ImGui context. Bold is loaded last.
     let fonts = ui.fonts().fonts();
     let _bold = fonts.last().map(|&id| ui.push_font(id));

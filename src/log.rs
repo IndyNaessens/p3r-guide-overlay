@@ -3,7 +3,7 @@ use std::fmt::Display;
 use std::fs::{File, OpenOptions};
 use std::io::{self, Write};
 
-pub fn startup() {
+pub fn record_startup() {
     let version = env!("CARGO_PKG_VERSION");
     let pid = std::process::id();
 

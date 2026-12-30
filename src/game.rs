@@ -1,7 +1,7 @@
 //! Read P3R's live state without calling Unreal or retaining game objects.
 
 use crate::calendar::CalendarSample;
-use crate::memory::{executable_base, read, read_pointer};
+use crate::memory::{executable_base_address, read_bytes, read_pointer};
 
 // GetUGlobalWork loads the engine pointer from this slot.
 const ENGINE_LOAD_OFFSET: usize = 0x0122_AC9A;
@@ -16,22 +16,23 @@ const GAME_INSTANCE: usize = 0x218;
 const CALENDAR: usize = 0xA8E0;
 
 pub fn read_calendar() -> Option<CalendarSample> {
-    let instance = active_game_instance()?;
+    let instance = find_active_game_instance()?;
 
     // The calendar stores a four-byte day offset followed by one time byte.
-    let [a, b, c, d, time] = read(instance + CALENDAR)?;
+    let [a, b, c, d, time] = read_bytes(instance + CALENDAR)?;
+    let days_since_april_1 = u32::from_le_bytes([a, b, c, d]);
 
-    CalendarSample::from_raw(u32::from_le_bytes([a, b, c, d]), time)
+    CalendarSample::from_raw(days_since_april_1, time)
 }
 
-fn active_game_instance() -> Option<usize> {
-    let engine = game_engine()?;
+fn find_active_game_instance() -> Option<usize> {
+    let engine = read_engine_pointer()?;
     let viewport = read_pointer(engine + VIEWPORT)?;
 
     // Unreal stores the world array as a pointer followed by its length.
     let world_array = engine + WORLD_CONTEXTS;
     let contexts = read_pointer(world_array)?;
-    let context_count = u32::from_le_bytes(read(world_array + POINTER_SIZE)?);
+    let context_count = u32::from_le_bytes(read_bytes(world_array + POINTER_SIZE)?);
 
     // A standalone session has very few worlds. Bound the search on bad data.
     if !(1..=16).contains(&context_count) {
@@ -49,11 +50,11 @@ fn active_game_instance() -> Option<usize> {
     None
 }
 
-fn game_engine() -> Option<usize> {
-    let base = executable_base()?;
+fn read_engine_pointer() -> Option<usize> {
+    let base = executable_base_address()?;
 
     // An update can move the engine slot even when the calendar is unchanged.
-    if read::<7>(base + ENGINE_LOAD_OFFSET)? != ENGINE_LOAD {
+    if read_bytes::<7>(base + ENGINE_LOAD_OFFSET)? != ENGINE_LOAD {
         return None;
     }
 
