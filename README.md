@@ -6,7 +6,7 @@ The overlay follows the in-game calendar and displays the current section of
 It works offline and never reads your saves. If you’ve taken a different route,
 your Social Link ranks may differ from the guide’s.
 
-**Steam base game only.** You’ll need to build the plugin from source. There’s no prebuilt download yet.
+**Steam base game only.**
 
 [Installation](#installation) · [Controls](#controls) · [Build from source](#build-from-source) · [Credits](#credits)
 
@@ -17,41 +17,61 @@ It switches to Evening automatically. Press **F2** to see the whole day.*
 
 ## Installation
 
-Both platforms need two files:
-
-- `P3RGuide.asi` — [build the plugin on a Windows PC using WSL2](#build-from-source).
-- `Ultimate-ASI-Loader_x64.zip` — [download Ultimate ASI Loader v10.1.4](https://github.com/ThirteenAG/Ultimate-ASI-Loader/releases/download/v10.1.4/Ultimate-ASI-Loader_x64.zip).
+**Close the game first.** Use the same command to install or update to the latest release. It replaces `P3RGuide.asi` and `dsound.dll`. Back up existing copies first if you use other mods.
 
 ### Windows
 
-1. Close the game. In your Steam Library, right-click **Persona 3 Reload** → **Manage** → **Browse local files**.
-2. Open `P3R/Binaries/Win64`. You should see `P3R.exe`.
-3. Extract `dinput8.dll` from the loader ZIP and rename it to `dsound.dll`.
-   Copy `dsound.dll` and `P3RGuide.asi` beside `P3R.exe`. **Don’t overwrite an existing loader.**
-4. Launch the game, load a save and press **F1**. The guide starts hidden.
+Open **Start**, type **PowerShell** and open **Windows PowerShell**. Paste this command and press Enter:
 
-> **Windows Smart App Control** may block the unsigned plugin with error `4551`.
+```powershell
+irm https://raw.githubusercontent.com/IndyNaessens/p3r-guide-overlay/main/scripts/install.ps1 | iex
+```
 
-### Steam Deck
+[View PowerShell script](scripts/install.ps1)
 
-**Untested under Proton.** Transfer `P3RGuide.asi` and the loader ZIP to your Deck.
-In Desktop Mode, follow [Windows steps 1–3](#windows) to place `dsound.dll` and
-`P3RGuide.asi` beside `P3R.exe`.
+Once installed, launch the game, load a save and press **F1**.
 
-In Steam, open **Properties → General → Launch Options**. If the field is empty, enter:
+> Windows Smart App Control may block the unsigned plugin with error `4551`.
+
+### Steam Deck and Linux
+
+Switch to Desktop Mode and open **Konsole** (or your Linux terminal). Paste this command and press Enter:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/IndyNaessens/p3r-guide-overlay/main/scripts/install.sh | bash
+```
+
+[View Bash script](scripts/install.sh)
+
+**Proton testing pending.** In Steam, open **Persona 3 Reload → Properties → General → Launch Options** and paste:
 
 ```text
 WINEDLLOVERRIDES="dsound=n,b" %command%
 ```
 
-If you already have launch options, save a copy and use the first case that applies:
+If you already have launch options, expand the instructions below before changing them.
+
+On Deck, open **Controller Settings → Edit Layout** in Gaming Mode. Map **L4** to **F1**, load a save and press **L4** to show the guide. See [Controls](#controls) for the other buttons.
+
+<details>
+<summary>Existing launch options</summary>
+
+Save a copy and use the first case that applies:
 
 - **Existing `WINEDLLOVERRIDES`:** Add `;dsound=n,b` inside the closing quote. If `dsound` is already listed, check which loader uses it before changing it.
 - If they contain `%command%`, put `WINEDLLOVERRIDES="dsound=n,b"` and a space at the start. Use `%command%` only once.
 - If they contain only game arguments, put the full line above before those arguments.
 
-In Gaming Mode, open **Controller Settings → Edit Layout** and map the rear
-buttons to the keyboard keys below. Launch the game, load a save and press **L4**.
+</details>
+
+<details>
+<summary>Manual installation</summary>
+
+Download `P3RGuide.zip` from [Releases](https://github.com/IndyNaessens/p3r-guide-overlay/releases).
+In Steam, right-click **Persona 3 Reload → Manage → Browse local files**.
+Extract the ZIP into `P3R/Binaries/Win64` beside `P3R.exe`.
+
+</details>
 
 ## Controls
 
@@ -65,7 +85,7 @@ buttons to the keyboard keys below. Launch the game, load a save and press **L4*
 If no section matches the current time, the guide shows the whole day.
 
 **Uninstall:** Close the game and remove `P3RGuide.asi` and `P3RGuide.log` if present.
-Remove `dsound.dll` only if you added it for this overlay. On Deck, restore your previous launch options.
+Restore your previous `dsound.dll` or remove it if you added it for this overlay. On Deck or Linux, restore your previous launch options.
 
 ## Build from source
 
@@ -92,7 +112,7 @@ cp target/x86_64-pc-windows-msvc/release/p3r_guide_asi.dll P3RGuide.asi
 ```
 
 Run `explorer.exe .` in the same terminal to find `P3RGuide.asi` in Windows
-File Explorer. Continue with [installation](#installation) for your platform.
+File Explorer. Follow the manual installation instructions, then replace the bundled `P3RGuide.asi` with your build.
 
 </details>
 
