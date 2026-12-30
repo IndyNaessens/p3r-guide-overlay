@@ -10,6 +10,10 @@ crate-type = ["cdylib"]
 [target.'cfg(windows)'.dependencies]
 hudhook = { version = "0.9.3", default-features = false, features = ["dx12"] }
 
+[profile.release]
+lto = true
+codegen-units = 1
+
 [lints.rust]
 unsafe_op_in_unsafe_fn = "deny"
 
