@@ -3,10 +3,9 @@
 /data/ave.md
 /data/Lato-Regular.ttf
 /data/Lato-Bold.ttf
-/data/guide.json
+/P3RGuide.zip
 *.asi
 *.dll
 *.log
 *.dmp
-P3RGuide.state.json
 imgui.ini
