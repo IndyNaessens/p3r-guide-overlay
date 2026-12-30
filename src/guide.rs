@@ -41,7 +41,7 @@ impl Day {
 }
 
 pub fn load() -> Vec<Day> {
-    let guide = include_str!("../../../data/ave.md");
+    let guide = include_str!("../data/ave.md");
 
     guide.split("\n#### ").filter_map(parse_day).collect()
 }

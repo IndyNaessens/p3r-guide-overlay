@@ -1,16 +1,19 @@
-[workspace]
-members = ["crates/asi"]
-resolver = "3"
-
-[workspace.package]
+[package]
+name = "p3r-guide-asi"
 version = "0.1.0"
 edition = "2024"
 publish = false
 
-[workspace.lints.rust]
+[lib]
+crate-type = ["cdylib"]
+
+[target.'cfg(windows)'.dependencies]
+hudhook = { version = "0.9.3", default-features = false, features = ["dx12"] }
+
+[lints.rust]
 unsafe_op_in_unsafe_fn = "deny"
 
-[workspace.lints.clippy]
+[lints.clippy]
 undocumented_unsafe_blocks = "deny"
 unwrap_used = "warn"
 expect_used = "warn"

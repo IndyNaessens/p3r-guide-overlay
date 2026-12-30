@@ -6,8 +6,8 @@ pub(super) const PADDING: f32 = 14.0;
 pub(super) const GAP: f32 = 10.0;
 
 pub(super) fn apply(ctx: &mut Context) {
-    let regular = include_bytes!("../../../../data/Lato-Regular.ttf");
-    let bold = include_bytes!("../../../../data/Lato-Bold.ttf");
+    let regular = include_bytes!("../../data/Lato-Regular.ttf");
+    let bold = include_bytes!("../../data/Lato-Bold.ttf");
     for data in [regular.as_slice(), bold.as_slice()] {
         ctx.fonts().add_font(&[FontSource::TtfData {
             data,
