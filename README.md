@@ -110,15 +110,12 @@ curl -fsSL --create-dirs -o 'data/Lato-#1.ttf' 'https://raw.githubusercontent.co
 With rustup, LLVM, Clang, LLD and [cargo-xwin](https://github.com/rust-cross/cargo-xwin) installed:
 
 ```sh
-export PATH="$(dirname "$(clang -print-prog-name=llvm-ar)"):$PATH"
-headers="-nobuiltininc -I$(clang -print-resource-dir)/include"
-XWIN_CROSS_COMPILER=clang CFLAGS="$headers" CXXFLAGS="$headers -D_CRT_USE_BUILTIN_OFFSETOF" \
-cargo xwin build --locked --release --target x86_64-pc-windows-msvc
-cp target/x86_64-pc-windows-msvc/release/p3r_guide_asi.dll P3RGuide.asi
+bash scripts/build.sh
 ```
 
-Run `explorer.exe .` in the same terminal to find `P3RGuide.asi` in Windows
-File Explorer. Follow the manual installation instructions, then replace the bundled `P3RGuide.asi` with your build.
+The script writes `P3RGuide.asi` to the repository root. Run `explorer.exe .`
+to open that folder in Windows. Follow the manual installation instructions,
+then replace the bundled `P3RGuide.asi` with your build.
 
 </details>
 

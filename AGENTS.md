@@ -31,8 +31,8 @@
 
 ## Verification
 
-- Run `cargo fmt --all --check`. In Debian on WSL2, use the README's compiler
-  environment for the locked Windows release build and for
+- Run `cargo fmt --all --check`. In Debian on WSL2, run `bash scripts/build.sh`
+  and use the same compiler environment for
   `cargo xwin clippy --locked --all-targets --target x86_64-pc-windows-msvc -- -D warnings`.
   Native Linux checks skip Windows-only code.
 - Use temporary exhaustive checks or fuzzing for isolated logic. Remove the
