@@ -8,7 +8,7 @@ your Social Link ranks may differ from the guide’s.
 
 **Steam base game only.**
 
-[Installation](#installation) · [Controls](#controls) · [Build from source](#build-from-source) · [Credits](#credits)
+[Installation](#installation) · [Controls](#controls) · [Uninstall](#uninstall) · [Build from source](#build-from-source) · [Credits](#credits)
 
 ![May 3, Daytime: the guide shows TV shopping and Hierophant dialogue choices alongside the matching in-game calendar.](docs/daytime.png)
 
@@ -86,8 +86,12 @@ Extract the ZIP into `P3R/Binaries/Win64` beside `P3R.exe`.
 **F2** is available when the current section matches and the day has other sections.
 If no section matches the current time, the guide shows the whole day.
 
-**Uninstall:** Close the game and remove `P3RGuide.asi` and `P3RGuide.log` if present.
-Restore your previous `dsound.dll` or remove it if you added it for this overlay. On Deck or Linux, restore your previous launch options.
+## Uninstall
+
+1. Close the game. In Steam, right-click **Persona 3 Reload → Manage → Browse local files**.
+2. Open `P3R/Binaries/Win64` and remove `P3RGuide.asi`, `P3RGuide.log` and the `P3RGuide-Licenses` folder if present.
+3. Restore your previous `dsound.dll` from backup. If you added it only for this overlay, remove it.
+4. On Steam Deck or Linux, restore your previous **Properties → General → Launch Options**.
 
 ## Build from source
 
