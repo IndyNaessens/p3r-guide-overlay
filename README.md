@@ -43,18 +43,14 @@ curl -fsSL https://raw.githubusercontent.com/IndyNaessens/p3r-guide-overlay/main
 
 [View Bash script](scripts/install.sh)
 
-**Proton testing pending.** In Steam, open **Persona 3 Reload → Properties → General → Launch Options** and paste:
+In Steam, open **Persona 3 Reload → Properties → General → Launch Options** and paste:
 
 ```text
 WINEDLLOVERRIDES="dsound=n,b" %command%
 ```
 
-If you already have launch options, expand the instructions below before changing them.
-
-On Deck, open **Controller Settings → Edit Layout** in Gaming Mode. Map **L4** to **F1**, load a save and press **L4** to show the guide. See [Controls](#controls) for the other buttons.
-
 <details>
-<summary>Existing launch options</summary>
+<summary>Already have launch options? Combine them like this.</summary>
 
 Save a copy and use the first case that applies:
 
@@ -63,6 +59,12 @@ Save a copy and use the first case that applies:
 - If they contain only game arguments, put the full line above before those arguments.
 
 </details>
+
+On Steam Deck, open **Controller Settings → Edit Layout** in Gaming Mode.
+Map **L4** to **F1**, load a save and press **L4** to show the guide.
+See [Controls](#controls) for the other buttons.
+
+![Persona 3 Reload on Steam Deck with the May 3 Daytime guide open in the upper left and the matching calendar in the upper right.](docs/steam-deck.jpg)
 
 <details>
 <summary>Manual installation</summary>
@@ -107,7 +109,7 @@ With rustup, LLVM, Clang, LLD and [cargo-xwin](https://github.com/rust-cross/car
 export PATH="$(dirname "$(clang -print-prog-name=llvm-ar)"):$PATH"
 headers="-nobuiltininc -I$(clang -print-resource-dir)/include"
 XWIN_CROSS_COMPILER=clang CFLAGS="$headers" CXXFLAGS="$headers -D_CRT_USE_BUILTIN_OFFSETOF" \
-cargo xwin build --locked --release --target x86_64-pc-windows-msvc -p p3r-guide-asi
+cargo xwin build --locked --release --target x86_64-pc-windows-msvc
 cp target/x86_64-pc-windows-msvc/release/p3r_guide_asi.dll P3RGuide.asi
 ```
 
